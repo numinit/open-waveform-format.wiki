@@ -1,6 +1,10 @@
 # MIME type #
 `application/x-owf+json`
 
+# Notes #
+
+All timestamps are in [[RFC3339|https://www.ietf.org/rfc/rfc3339.txt]] format.
+
 # Layout #
 
 The top-level of the JSON encoding of the OWF looks like a collection of channel objects:
