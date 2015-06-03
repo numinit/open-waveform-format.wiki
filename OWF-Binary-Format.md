@@ -8,13 +8,14 @@ The OWF binary format is designed to be smaller and less resource-intensive to p
 
 # Transport layer
 
-Clients supporting this format can be created easily to send OWF data on raw TCP/UDP sockets. HTTP works as a transport layer as well, although some of the data included in HTTP headers is redundant with what the format specifies.
+HTTP works as a transport layer. It is easy to create clients that can process OWF data on raw TCP/UDP sockets.
 
 # Types
 
 |Type|Description|
 |:---|:----------|
 |`u{8,16,32,64}`|Unsigned integer|
+|`s{8,16,32,64}`|Signed integer|
 |`f64`|IEEE 754 double-precision floating-point|
 
 **All types are big-endian (network byte order).** No exceptions. The entire packet is 4-byte aligned.
@@ -66,7 +67,7 @@ A namespace object for a channel corresponds to a single data acquisition device
 ```c
 typedef struct owf_namespace {
     u32 length;
-    u64 t0, dt;
+    owf_time_t t0, dt;
     owf_string_t id;
 
     u32 signals_length;
@@ -80,8 +81,8 @@ typedef struct owf_namespace {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`u32`|`length`|Total length in bytes of this namespace's data, including the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
-|`u64`|`d0`|The UNIX epoch timestamp at which this waveform started, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
-|`u64`|`dt`|The duration that this namespace covers, in milliseconds. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
+|`owf_time_t`|`d0`|The UNIX epoch timestamp at which this waveform started, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
+|`owf_time_t`|`dt`|The duration that this namespace covers, in milliseconds. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
 |`owf_string_t`|`id`|The namespace ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`u32`|`signals_length`|Total length in bytes of the data in `signals`, including this length.|
 |`owf_signal_t[]`|`signals`|Variable number of signals.|
@@ -121,14 +122,14 @@ Event objects represent **monostable event data**. Events happen and are done, a
 
 ```c
 typedef struct owf_event {
-    u64 time;
+    owf_time_t time;
     owf_str_t description;
 } owf_event_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`u64`|`time`|The UNIX epoch timestamp at which this event happened, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
+|`owf_time_t`|`time`|The UNIX epoch timestamp at which this event happened, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
 |`owf_string_t`|`description`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
@@ -145,19 +146,35 @@ typedef struct owf_str {
 |`u32`|`length`|Total length in bytes of this `owf_str_t`, plus the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned.|
 |`u8[]`|`bytes`|A variable number of bytes for the string's contents. Null-terminated. **Since the total length of an `owf_string_t` MUST be a multiple of 4 bytes, each string's `bytes` field must be padded with null bytes to the next greatest multiple of 4 bytes.**|
 
+## Time (`owf_time_t`)
+
+Our timestamps are ALL **signed** 64-bit integers (`s64`), at 100ns resolution. To convert one of these timestamps to epoch seconds, divide by `10^7`.
+
+### Example
+
+If the seconds of the UNIX timestamp (`tv_sec`) are `1433368538` and the nanoseconds (`tv_nsec`) are 924462000, the following hold:
+
+|Expression|Value|
+|:---------|:----|
+|`tv_sec`|`1433368538`|
+|`tv_sec * 10000000`|`14333685380000000`|
+|`tv_nsec`|`924462000`|
+|`tv_nsec / 100`|`9244620`|
+|`owf_time_t (tv_sec * 10000000 + tv_nsec / 100)`|`14333685389244620`|
+
 # Appendix
 
-## Creating a millisecond timestamp
+## Creating a 100ns resolution timestamp
 
-This C source creates a millisecond timestamp, with the least significant digit truncated to the nearest millisecond.
+This C source creates a 100ns resolution timestamp, with the least significant digit truncated to the nearest multiple of 100ns.
 
 ```c
 #include <sys/time.h>
 
-u64 owf_time_now() {
+s64 owf_time_now() {
     struct timeval tv;
     gettimeofday(&tv, NULL);
-    return tv.tv_sec * 1000ULL + tv.tv_usec / 1000ULL;
+    return tv.tv_sec * 10000000LL + tv.tv_nsec / 100LL;
 }
 ```
 
