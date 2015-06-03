@@ -1,5 +1,7 @@
 # `application/x-omf+JSON for OMF #
 
+Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting device ("GEWAVE"), with 1 signal ("ECG LEAD 2"), and 1 event reported during collection ("SPO2 LO 43").
+
 ```json
 {
 	"channels": [
