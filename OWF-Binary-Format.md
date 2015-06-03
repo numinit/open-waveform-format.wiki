@@ -68,7 +68,7 @@ A namespace object for a channel corresponds to a single data acquisition device
 ```c
 typedef struct owf_namespace {
     u32 length;
-    owf_time_t t0, dt;
+    t64 t0, dt;
     owf_string_t id;
 
     u32 signals_length;
