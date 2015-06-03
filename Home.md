@@ -34,7 +34,7 @@ OMF is not meant for use by non-networked devices, or by embedded devices with v
 
 ## FAQ ##
 
-1. _Why are samples specified as floating-point numbers?_
+_Why are samples specified as floating-point numbers?_
 
 Sampling done with integers always ends transformed into floating-point for most processing and nearly all modern display. There is no reason not to get that done earlier in the pipeline.
 
@@ -42,7 +42,7 @@ Additionally, mapping an integer value back into a useful numerical value requir
 
 This additional information must be tracked outside of the signal itself, and so it's difficult to bring on new devices without either a) having that calibration information known to receivers or b) sending that information along in the signal.
 
-2. _How do we show device out-of-range or no-signal conditions?_
+_How do we show device out-of-range or no-signal conditions?_
 
 We suggest the following mappings for special conditions on signals:
 
@@ -51,3 +51,9 @@ We suggest the following mappings for special conditions on signals:
 * `+Infinity` for device over-range conditions.
 
 These are all dealt with in a very straightfoward manner in display and processing code, whereas integer sentinel values require special lookups and transforms, increasing the chance for error.
+
+_Why do you have a JSON encoding?_
+
+JSON is the native object definition spoken by web browsers. Additionally, it has clearer-defined parsing semantics than HL7 or XML. It compactly represents nested key-value trees, supports Unicode, and has proven quite stable. In comparison with protocol buffers, msgpack, or anything else, it has good native support in all modern programming languages and environments.
+
+JSON *does* have a lack of flexibility with representing the special-case values of floating-point numbers, however it is simple and legal in the format to represent those numbers as strings. Then, unpacking them becomes a simple `data.map(Number.parseFloat)` operation. It also makes encoding simple for any languages that support annotated serialization.
