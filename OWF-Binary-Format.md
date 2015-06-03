@@ -10,10 +10,167 @@ The OWF binary format is designed to be smaller and less resource-intensive to p
 
 Clients supporting this format can be created easily to send OWF data on raw TCP/UDP sockets. HTTP works as a transport layer as well, although some of the data included in HTTP headers is redundant with what the format specifies.
 
-# Layout
+# Types
+
+|Type|Description|
+|:---|:----------|
+|`u{8,16,32,64}`|Unsigned integer|
+|`s{8,16,32,64}`|Signed integer|
+|`f32`|IEEE 754 single-precision floating-point|
+|`f64`|IEEE 754 double-precision floating-point|
+
+**All types are big-endian (network byte order).** No exceptions. The entire packet is 4-byte aligned.
+
+# Layout (OWF v1)
+
+The following document describes the layout of an OWF v1 packet.
+
+## Header (`owf_header_t`)
+
+This is the header for an OWF packet.
 
 ```c
 typedef struct owf_header {
-
+    u32 magic;
+    u32 length;
+    owf_channel_t channels[];
 } owf_header_t;
+```
+
+|Type|Field|Description|
+|:---|:----|:----------|
+|`u32`|`magic`|32-bit magic value (`0x4f574631`: in big endian, this is ASCII `OWF1` for OWF v1.|
+|`u32`|`length`|Total length of the packet, including the magic and this length field. This is the length of the remainder of the packet (all bytes after the `length` field) plus 8 bytes for `magic` and `length`.|
+|`owf_channel_t[]`|`channels`|Variable number of channels.|
+
+## Channel (`owf_channel_t`)
+
+A channel contains relevant data about a particular data source (patient, bed, etc). [Channels contain an ID and many namespaces.](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#channel-objects)
+
+```c
+typedef struct owf_channel {
+    u32 length;
+    owf_string_t id;
+    owf_namespace_t namespaces[];
+} owf_channel_t;
+```
+
+|Type|Field|Description|
+|:---|:----|:----------|
+|`u32`|`length`|Total length in bytes of this channel's data, including the length field. Offset the start of the channel by `length` bytes to point to the next channel.|
+|`owf_string_t`|`id`|The channel ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
+|`owf_namespace_t[]`|`namespaces`|Variable number of namespaces.|
+
+## Namespace (`owf_namespace_t`)
+
+A namespace object for a channel corresponds to a single data acquisition device. This object contains a namespace ID, a starting time, and a duration. [Namespaces contain many signals and events.](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#namespace-objects)
+
+```c
+typedef struct owf_namespace {
+    u32 length;
+    u64 t0, dt;
+    owf_string_t id;
+
+    u32 signals_length;
+    owf_signal_t signals[];
+
+    u32 events_length;
+    owf_event_t  events[];
+} owf_namespace_t;
+```
+
+|Type|Field|Description|
+|:---|:----|:----------|
+|`u32`|`length`|Total length in bytes of this namespace's data, including the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
+|`u64`|`d0`|The UNIX epoch timestamp at which this waveform started, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
+|`u64`|`dt`|The duration that this namespace covers, in milliseconds. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
+|`owf_string_t`|`id`|The namespace ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
+|`u32`|`signals_length`|Total length in bytes of the data in `signals`, including this length.|
+|`owf_signal_t[]`|`signals`|Variable number of signals.|
+|`u32`|`events_length`|Total length in bytes of the data in `events`, including this length.|
+|`owf_event_t[]`|`events`|Variable number of events.|
+
+## Signal (`owf_signal_t`)
+
+Signal objects represent **astable wave data**, and [correspond to a signal ID, unit of measure, and array of scalar signals](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#signal-objects).
+
+Units of measure are as defined by [The Unified Code For Units Of Measure](http://unitsofmeasure.org/ucum.html#section-Base-Units).
+
+Samples are 64-bit floating point numbers, including the full range of `NaN`, `Infinity`, and `-Infinity` values. Interpretation of these values should be performed based on the unit.
+
+```c
+typedef struct owf_signal {
+    u32 length;
+    owf_string_t id;
+    owf_string_t unit;
+    
+    u32 sample_length;
+    f64 samples[];
+} owf_signal_t;
+```
+
+|Type|Field|Description|
+|:---|:----|:----------|
+|`u32`|`length`|Total length in bytes of this signal's data, including the length field. Offset the start of the signal by `length` bytes to point to the next signal.|
+|`owf_string_t`|`id`|A string identifier for this signal. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
+|`owf_string_t`|`unit`|A string identifier for this signal's unit. Units of measure are as defined by [The Unified Code For Units Of Measure](http://unitsofmeasure.org/ucum.html#section-Base-Units). **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
+|`u32`|`sample_length`|The length in bytes of `samples`, including this length.|
+|`f64[]`|`samples`|The sample data.|
+
+## Event (`owf_event_t`)
+
+Event objects represent **monostable event data**. Events happen and are done, as opposed to waveforms, which contain many samples happening over an open interval.
+
+```c
+typedef struct owf_event {
+    u64 time;
+    owf_str_t description;
+} owf_event_t;
+```
+
+|Type|Field|Description|
+|:---|:----|:----------|
+|`u64`|`time`|The UNIX epoch timestamp at which this event happened, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
+|`owf_string_t`|`description`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+
+## String (`owf_string_t`)
+
+```c
+typedef struct owf_str {
+    u32 length;
+    u8  bytes[];
+} owf_str_t;
+```
+
+|Type|Field|Description|
+|:---|:----|:----------|
+|`u32`|`length`|Total length in bytes of this `owf_str_t`, plus the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned.|
+|`u8[]`|`bytes`|A variable number of bytes for the string's contents. Null-terminated. **Since the total length of an `owf_string_t` MUST be a multiple of 4 bytes, each string's `bytes` field must be padded with null bytes to the next greatest multiple of 4 bytes.**|
+
+# Appendix
+
+## Creating a millisecond timestamp
+
+This C source creates a millisecond timestamp, with the least significant digit truncated to the nearest millisecond.
+
+```c
+#include <sys/time.h>
+
+u64 owf_time_now() {
+    struct timeval tv;
+    gettimeofday(&tv, NULL);
+    return tv.tv_sec * 1000ULL + tv.tv_usec / 1000ULL;
+}
+```
+
+## `file(1)` magic definition
+
+```
+#------------------------------------------------------------------------------
+# owf:  file(1) magic for the Open Waveform Format
+# URL:  https://github.com/medicalinformaticscorp/open-waveform-format
+# From: Morgan Jones <morgan@medicalinformaticscorp.com>
+
+0	string	OWF1	Open Waveform Format version 1,
+>4	ubelong	x	%d bytes
 ```
