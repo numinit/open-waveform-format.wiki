@@ -7,7 +7,7 @@ The top-level of the JSON encoding of the OMF looks like:
 
 ```json
 {
-    "channels": [] // collection of channel objects
+    "channels": [ ... ] // collection of channel objects
 }
 ```
 
