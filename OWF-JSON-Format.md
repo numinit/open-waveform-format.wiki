@@ -1,5 +1,5 @@
 # MIME type #
-`application/x-owf+JSON`
+`application/x-owf+json`
 
 # Layout #
 
