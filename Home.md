@@ -4,7 +4,7 @@ Welcome to the open-waveform-format wiki!
 
 The Open Waveform Format (OWF) is meant to enable medical and other data acquisition device vendors to easily interoperate. It specifies an easily-implementable format using HTTP as a transport layer. Key features of the format:
 
-  * HTTP transport to allow simple authorization, forwarding, proxying, and caching.
+  * Support for HTTP transport to allow simple authorization, forwarding, proxying, and caching.
   * MIME types ( `application/x-owf+json` and `application/x-owf+binary` ) to identify modes of packaging.
   * Self-contained schema for identifying data sources, data acquisition devices, and signals from the devices.
 
