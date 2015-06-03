@@ -3,11 +3,51 @@
 
 # Layout #
 
-The top-level of the JSON encoding of the OMF looks like:
+The top-level of the JSON encoding of the OMF looks like a collection of channel objects:
 
 ```json
 {
-    "channels": [ ... ] // collection of channel objects
+    "channels": [ ... ]
+}
+```
+
+Each channel object is the relevant data collected about a particular data source (patient, bed, etc.). It contains the ID and namespaces objects, in the form:
+
+```json
+{
+  "id": "name of channel",
+  "namespaces": [ ... ]
+}
+```
+
+The namespace objects for a channel typically correspond to a single data acquisition device. The object contains the namespace ID, the starting time `t0` of the captured data, the duration in milliseconds of data capture `dt`, the event objects (if any) which occurred during that interval, and the signal objects (if any) collected during that interval. Namespace objects are of the form:
+
+```json
+{
+	"id": "GEWAVE",
+	"t0": "2015-07-04T12:43:00.123",
+	"dt": 3000.0,
+	"signals": [ ... ],
+	"events": [ ... ]
+}
+```
+
+Signal objects contain the signal id, the unit of measure, and an array of scalar samples for the signal. Signal objects are of the form:
+
+```json
+{
+    "id": "ECG_LEAD_2",
+    "units": "mV",
+    "data": [ 0.5, 0.5, 2, 6, -2, -0.5, 4, 1, 0.4]
+}
+```
+
+Event objects are used to signal reported events during the namespace's duration, such as a device alarm or diagnostic message. The contain the time of the event and a free-text explanation of the event. Event objects are of the form:
+
+```json
+{
+    "time": "2015-07-04T12:43:00.123",
+    "data": "SPO2 LO 43"
 }
 ```
 
@@ -24,7 +64,7 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
 				{
 					"id": "GEWAVE",
 					"t0": "2015-07-04T12:43:00.123",
-					"dt": 3000,
+					"dt": 3000.0,
 					"signals": [
 						{
 							"id": "ECG_LEAD_2",
