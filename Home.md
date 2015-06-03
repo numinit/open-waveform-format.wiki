@@ -43,8 +43,8 @@ The HTTP protocol is well-tested, simple, documented, and has several features t
 * Mechanisms for forwarding requests transparently
 * Mechanisms for transparent encryption (HTTPS)
 * Mechanisms for transparent compression (gzip)
-* Well-defined and plentiful [[status codes|http://en.wikipedia.org/wiki/List_of_HTTP_status_codes] for signalling the outcome of requests
-* Connection [[keep alive|http://en.wikipedia.org/wiki/HTTP_persistent_connection]] is defined
+* Well-defined and plentiful [status codes](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) for signalling the outcome of requests
+* Connection [keep alive](http://en.wikipedia.org/wiki/HTTP_persistent_connection) is defined
 
 Reinventing these concepts in a fully-custom binary transport, or bolting them on after-the-fact to a textual format predating the Internet is counterproductive.
 
