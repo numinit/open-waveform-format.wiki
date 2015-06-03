@@ -52,6 +52,10 @@ We suggest the following mappings for special conditions on signals:
 
 These are all dealt with in a very straightfoward manner in display and processing code, whereas integer sentinel values require special lookups and transforms, increasing the chance for error.
 
+_Why do you have a binary encoding?_
+
+There are cases where the overhead of a JSON parser is not appropriate or desired--in this case, it is useful to have a binary format that can be parsed. It also allows us to make fewer compromises between the two forms--if you need speed use the binary format, for all other cases use the JSON. The capabilities (and structure, wherever possible) are identical.
+
 _Why do you have a JSON encoding?_
 
 JSON is the native object definition spoken by web browsers. Additionally, it has clearer-defined parsing semantics than HL7 or XML. It compactly represents nested key-value trees, supports Unicode, and has proven quite stable. In comparison with protocol buffers, msgpack, or anything else, it has good native support in all modern programming languages and environments.
