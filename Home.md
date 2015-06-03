@@ -16,6 +16,34 @@ _Namespaces_ are views onto a data source, typically one per acquiring device. T
 
 _Signals_ are streams of data from a namespace, like a blood pressure or ECG lead 2 or similar. Signals have a unit of measure, and some number of samples associated with them.
 
-_Samples_ are scalar samples of some value of interest. They are equally-spaced on the open-ended interval [ `t0`, `t0`+`dt`). Their value is specified by their parent signal's unit.
+_Samples_ are scalar samples (floats) of some value of interest. They are equally-spaced on the open-ended interval [ `t0`, `t0`+`dt`). Their value is specified by their parent signal's unit.
 
 _Events_ are discrete happenings on a given namespaces, like a device alarm or maintenance notice. They are made up of a reporting time and a textual message.
+
+## Target use cases ##
+
+OMF is meant to be used by devices directly reporting home measurements, or by devices functioning as data aggregators from several acquisition devices and reporting to other systems for data processing.
+
+OMF is meant to be used for both streaming and periodic batch transmission of collected data.
+
+OMF is not meant for use by non-networked devices, or by embedded devices with very limited computational ability.
+
+## FAQ ##
+
+1. _Why are samples specified as floating-point numbers?_
+
+Sampling done with integers always ends transformed into floating-point for most processing and nearly all modern display. There is no reason not to get that done earlier in the pipeline.
+
+Additionally, mapping an integer value back into a useful numerical value requires knowledge of the sampling characteristics of the device. It requires knowing what the proper offset and scaling values of the integer are, and also what the various sentinel values (out of range, no signal, etc.) are. It also means deciding what size of integer is appropriate (8? 16? 32? 64?), whether or not its signed, and so on.
+
+This additional information must be tracked outside of the signal itself, and so it's difficult to bring on new devices without either a) having that calibration information known to receivers or b) sending that information along in the signal.
+
+2. _How do we show device out-of-range or no-signal conditions?_
+
+We suggest the following mappings for special conditions on signals:
+
+* `NaN` for device malfunction or no-signal. This may be augmented by an event/alarm sent on that devices namespace with specifics.
+* `-Infinity` for device under-range conditions.
+* `+Infinity` for device over-range conditions.
+
+These are all dealt with in a very straightfoward manner in display and processing code, whereas integer sentinel values require special lookups and transforms, increasing the chance for error.
