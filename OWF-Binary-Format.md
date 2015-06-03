@@ -15,8 +15,6 @@ Clients supporting this format can be created easily to send OWF data on raw TCP
 |Type|Description|
 |:---|:----------|
 |`u{8,16,32,64}`|Unsigned integer|
-|`s{8,16,32,64}`|Signed integer|
-|`f32`|IEEE 754 single-precision floating-point|
 |`f64`|IEEE 754 double-precision floating-point|
 
 **All types are big-endian (network byte order).** No exceptions. The entire packet is 4-byte aligned.
