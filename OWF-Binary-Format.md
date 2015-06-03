@@ -4,7 +4,7 @@ The OWF binary format is designed to be smaller and less resource-intensive than
 
 # Transport layer
 
-HTTP works as a transport layer. It is easy to create clients that can process OWF data on raw TCP/UDP sockets.
+HTTP can be used as a transport layer. However, it is also easy to create clients that can process OWF data on raw TCP/UDP sockets.
 
 ## MIME Type
 
@@ -157,10 +157,10 @@ If the seconds of the UNIX timestamp (`tv_sec`) are `SSSSSSSSSS` and the nanosec
 
 |Expression|Value|
 |:---------|:----|
-|`tv_sec`|`SSSSSSSSSS        `|
+|`tv_sec`|`SSSSSSSSSS`|
 |`tv_sec * 10000000`|`SSSSSSSSSS0000000`|
-|`tv_nsec`|`NNNNNNN00         `|
-|`tv_nsec / 100`|`NNNNNNN           `|
+|`tv_nsec`|`NNNNNNN00`|
+|`tv_nsec / 100`|`NNNNNNN`|
 |`t64 (tv_sec * 10000000 + tv_nsec / 100)`|`SSSSSSSSSSNNNNNNN`|
 
 See below for C source that can be used to generate a timestamp of this format.
