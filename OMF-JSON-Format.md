@@ -32,7 +32,9 @@ The namespace objects for a channel typically correspond to a single data acquis
 }
 ```
 
-Signal objects contain the signal id, the unit of measure, and an array of scalar samples for the signal. Signal objects are of the form:
+Signal objects contain the signal id, the unit of measure, and an array of scalar samples for the signal. Units of measure are as defined by [[The Unified Code For Units Of Measure|http://unitsofmeasure.org/ucum.html#section-Base-Units]].
+
+ Signal objects are of the form:
 
 ```json
 {
