@@ -1,7 +1,3 @@
-# MIME Type
-
-`application/x-owf+binary`
-
 # Rationale
 
 The OWF binary format is designed to be smaller and less resource-intensive to parse than the JSON format. It is also extremely well-suited to pub-sub usecases where a client only cares about messages from a set of channels: the client can skip unpacking channels it doesn't need to worry about.
@@ -9,6 +5,10 @@ The OWF binary format is designed to be smaller and less resource-intensive to p
 # Transport layer
 
 HTTP works as a transport layer. It is easy to create clients that can process OWF data on raw TCP/UDP sockets.
+
+## MIME Type
+
+`application/x-owf+binary`
 
 # Types
 
