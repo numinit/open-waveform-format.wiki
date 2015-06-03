@@ -5,12 +5,12 @@ Welcome to the open-waveform-format wiki!
 The Open Waveform Format (OWF) is meant to enable medical and other data acquisition device vendors to easily interoperate. It specifies an easily-implementable format using HTTP as a transport layer. Key features of the format:
 
   * HTTP transport to allow simple authorization, forwarding, proxying, and caching.
-  * MIME types ( `application/x-omf+JSON` and `application/x-omf+binary` ) to identify modes of packaging.
+  * MIME types ( `application/x-owf+json` and `application/x-owf+binary` ) to identify modes of packaging.
   * Self-contained schema for identifying data sources, data acquisition devices, and signals from the devices.
 
 For more information on the encodings, check:
- * [[JSON format|OMF JSON Format]]
- * [[Binary format|OMF Binary Format]]
+ * [[JSON format|OWF JSON Format]]
+ * [[Binary format|OWF Binary Format]]
 
 ## Key concepts ##
 
@@ -28,11 +28,11 @@ Units of measure are as defined by [[The Unified Code For Units Of Measure|http:
 
 ## Target use cases ##
 
-OMF is meant to be used by devices directly reporting home measurements, or by devices functioning as data aggregators from several acquisition devices and reporting to other systems for data processing.
+OWF is meant to be used by devices directly reporting home measurements, or by devices functioning as data aggregators from several acquisition devices and reporting to other systems for data processing.
 
-OMF is meant to be used for both streaming and periodic batch transmission of collected data.
+OWF is meant to be used for both streaming and periodic batch transmission of collected data.
 
-OMF is not meant for use by non-networked devices, or by embedded devices with very limited computational ability.
+OWF is not meant for use by non-networked devices, or by embedded devices with very limited computational ability.
 
 ## FAQ ##
 
