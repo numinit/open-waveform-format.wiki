@@ -61,3 +61,5 @@ _Why do you have a JSON encoding?_
 JSON is the native object definition spoken by web browsers. Additionally, it has clearer-defined parsing semantics than HL7 or XML. It compactly represents nested key-value trees, supports Unicode, and has proven quite stable. In comparison with protocol buffers, msgpack, or anything else, it has good native support in all modern programming languages and environments.
 
 JSON *does* have a lack of flexibility with representing the special-case values of floating-point numbers, however it is simple and legal in the format to represent those numbers as strings. Then, unpacking them becomes a simple `Array.map(data, Number.parseFloat)` operation. It also makes encoding simple for any languages that support annotated serialization.
+
+Note also that the JSON format is equally useful in the traditional HTTP transmission mode as well as being used in websockets for realtime streaming to browsers.
