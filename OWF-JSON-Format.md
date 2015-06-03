@@ -76,7 +76,7 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
 						{
 							"id": "ECG_LEAD_2",
 							"units": "mV",
-							"data": [ 0.5, 0.5, 2, 6, -2, -0.5, 4, 1, 0.4]
+							"data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
 						}
 					],
 					"events": [
@@ -110,7 +110,7 @@ Notice that signals or events may have length 0, and also that the clever resear
 						{
 							"id": "ECG_LEAD_2",
 							"units": "mV",
-							"data": [ 0.5, 0.5, 2, 6, -2, -0.5, 4, 1, 0.4]
+							"data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
 						}
 					],
 					"events": [
@@ -159,12 +159,12 @@ Notice that signals or events may have length 0, and also that the clever resear
 						{
 							"id": "left_channel",
 							"units": "dB",
-							"data": [ -20.5, -18.5, -3.2, -14 ]
+							"data": [ "-20.5", "-18.5", "-3.2", "-14" ]
 						},
 						{
 							"id": "right_channel",
 							"units": "dB",
-							"data": [ -20.5, -18.5, -3.2, -14 ]
+							"data": [ "-20.5", "-18.5", "-3.2", "-14" ]
 						}
 					],
 					"events": [
@@ -182,7 +182,7 @@ Notice that signals or events may have length 0, and also that the clever resear
 						{
 							"id": "pressure",
 							"units": "pa",
-							"data": [ 20.5 ]
+							"data": [ "20.5" ]
 						}
 					],
 					"events": [
