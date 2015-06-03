@@ -36,6 +36,10 @@ OWF is not meant for use by non-networked devices, or by embedded devices with v
 
 ## FAQ ##
 
+_Why is there no mention of device display settings?_
+
+It is our belief that relaying the filtering, waveform color, zoom level, grid settings, or any other such presentation-layer information is outside the scope of a format designed for machine consumption. Additionally, standards supporting those features violate the principles of separation of concerns, and burden both integrators and implementors. Better to do one thing and do it well.
+
 _Why are samples specified as floating-point numbers?_
 
 Sampling done with integers always ends transformed into floating-point for most processing and nearly all modern display. There is no reason not to get that done earlier in the pipeline.
