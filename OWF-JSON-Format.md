@@ -37,13 +37,18 @@ The namespace objects for a channel typically correspond to a single data acquis
 ## Signal Objects ##
 Signal objects contain the signal id, the unit of measure, and an array of scalar samples for the signal. Units of measure are as defined by [[The Unified Code For Units Of Measure|http://unitsofmeasure.org/ucum.html#section-Base-Units]].
 
+Samples in the `data` field are decimal numbers encoded as strings. Special-case floating point values are defined to be:
+* "NaN" for not-a-numbers
+* "Infinity" for device over-range
+* "-Infinity" for device under-range
+
 Signal objects are of the form:
 
 ```json
 {
     "id": "ECG_LEAD_2",
     "units": "mV",
-    "data": [ 0.5, 0.5, 2, 6, -2, -0.5, 4, 1, 0.4]
+    "data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
 }
 ```
 
