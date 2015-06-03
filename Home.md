@@ -8,6 +8,10 @@ The Open Waveform Format (OWF) is meant to enable medical and other data acquisi
   * MIME types ( `application/x-omf+JSON` and `application/x-omf+binary` ) to identify modes of packaging.
   * Self-contained schema for identifying data sources, data acquisition devices, and signals from the devices.
 
+For more information on the encodings, check:
+ * [[JSON format|OMF JSON Format]]
+ * [[Binary format|OMF Binary Format]]
+
 ## Key concepts ##
 
 _Channels_ are data sources--say, a patient bed.
