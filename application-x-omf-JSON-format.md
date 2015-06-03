@@ -1,2 +1,0 @@
-# JSON format for OMF #
-
