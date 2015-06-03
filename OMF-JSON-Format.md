@@ -85,6 +85,10 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
 }
 ```
 
+A more interesting example has 2 beds, each with one device, and a hall monitoring raspberry pi for a research project of some sort or another.
+
+Notice that signals or events may have length 0, and also that the clever researchers have decided they can stick JSON into the event data field.
+
 ```json
 {
 	"channels": [
