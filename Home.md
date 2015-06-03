@@ -1,6 +1,6 @@
 Welcome to the open-waveform-format wiki!
 
-== Purpose ==
+## Purpose ##
 
 The Open Waveform Format (OWF) is meant to enable medical and other data acquisition device vendors to easily interoperate. It specifies an easily-implementable format using HTTP as a transport layer. Key features of the format:
 
@@ -8,7 +8,7 @@ The Open Waveform Format (OWF) is meant to enable medical and other data acquisi
   * MIME types ( `application/x-omf+JSON` and `application/x-omf+binary` ) to identify modes of packaging.
   * Self-contained schema for identifying data sources, data acquisition devices, and signals from the devices.
 
-== Key concepts ==
+## Key concepts ##
 
 _Channels_ are data sources--say, a patient bed.
 
