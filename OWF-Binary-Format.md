@@ -17,7 +17,7 @@ HTTP works as a transport layer. It is easy to create clients that can process O
 |`u{8,16,32,64}`|Unsigned integer|
 |`s{8,16,32,64}`|Signed integer|
 |`f64`|IEEE 754 double-precision floating-point|
-|`t64`|64-bit time. [See below.](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-Binary-Format#time-t64)|
+|`t64`|64-bit time. [See below.](#time-t64)|
 
 **All types are big-endian (network byte order).** No exceptions. The entire packet is 4-byte aligned.
 
