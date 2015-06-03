@@ -11,6 +11,7 @@ The top-level of the JSON encoding of the OWF looks like a collection of channel
 }
 ```
 
+## Channel Objects ##
 Each channel object is the relevant data collected about a particular data source (patient, bed, etc.). It contains the ID and namespaces objects, in the form:
 
 ```json
@@ -20,6 +21,7 @@ Each channel object is the relevant data collected about a particular data sourc
 }
 ```
 
+## Namespace Objects ##
 The namespace objects for a channel typically correspond to a single data acquisition device. The object contains the namespace ID, the starting time `t0` of the captured data, the duration in milliseconds of data capture `dt`, the event objects (if any) which occurred during that interval, and the signal objects (if any) collected during that interval. Namespace objects are of the form:
 
 ```json
@@ -32,9 +34,10 @@ The namespace objects for a channel typically correspond to a single data acquis
 }
 ```
 
+## Signal Objects ##
 Signal objects contain the signal id, the unit of measure, and an array of scalar samples for the signal. Units of measure are as defined by [[The Unified Code For Units Of Measure|http://unitsofmeasure.org/ucum.html#section-Base-Units]].
 
- Signal objects are of the form:
+Signal objects are of the form:
 
 ```json
 {
@@ -43,6 +46,8 @@ Signal objects contain the signal id, the unit of measure, and an array of scala
     "data": [ 0.5, 0.5, 2, 6, -2, -0.5, 4, 1, 0.4]
 }
 ```
+
+## Event Objects ##
 
 Event objects are used to signal reported events during the namespace's duration, such as a device alarm or diagnostic message. The contain the time of the event and a free-text explanation of the event. Event objects are of the form:
 
