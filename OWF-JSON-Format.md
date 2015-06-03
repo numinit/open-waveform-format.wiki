@@ -1,9 +1,9 @@
 # MIME type #
-`application/x-omf+JSON`
+`application/x-owf+JSON`
 
 # Layout #
 
-The top-level of the JSON encoding of the OMF looks like a collection of channel objects:
+The top-level of the JSON encoding of the OWF looks like a collection of channel objects:
 
 ```json
 {
