@@ -24,6 +24,8 @@ _Samples_ are scalar samples (floats) of some value of interest. They are equall
 
 _Events_ are discrete happenings on a given namespaces, like a device alarm or maintenance notice. They are made up of a reporting time and a textual message.
 
+Units of measure are as defined by [[The Unified Code For Units Of Measure|http://unitsofmeasure.org/ucum.html#section-Base-Units]].
+
 ## Target use cases ##
 
 OMF is meant to be used by devices directly reporting home measurements, or by devices functioning as data aggregators from several acquisition devices and reporting to other systems for data processing.
