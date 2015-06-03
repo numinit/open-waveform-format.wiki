@@ -156,11 +156,11 @@ If the seconds of the UNIX timestamp (`tv_sec`) are `1433368538` and the nanosec
 
 |Expression|Value|
 |:---------|:----|
-|`tv_sec`|`1433368538`|
-|`tv_sec * 10000000`|`14333685380000000`|
-|`tv_nsec`|`924462000`|
-|`tv_nsec / 100`|`9244620`|
-|`owf_time_t (tv_sec * 10000000 + tv_nsec / 100)`|`14333685389244620`|
+|`tv_sec`|`1433368538        `|
+|`tv_sec * 10000000`|`1433368538_0000000`|
+|`tv_nsec`|`924462000         `|
+|`tv_nsec / 100`|`9244620           `|
+|`owf_time_t (tv_sec * 10000000 + tv_nsec / 100)`|`1433368538_9244620`|
 
 # Appendix
 
