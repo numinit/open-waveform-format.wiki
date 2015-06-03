@@ -36,6 +36,16 @@ OWF is not meant for use by non-networked devices, or by embedded devices with v
 
 ## FAQ ##
 
+_Why use HTTP as a transport layer?_
+
+The HTTP protocol is well-tested, simple, documented, and has several features that are useful:
+
+* Mechanisms for forwarding requests transparently
+* Mechanisms for transparent encryption (HTTPS)
+* Mechanisms for transparent compression (gzip)
+* Well-defined and plentiful [[status codes|http://en.wikipedia.org/wiki/List_of_HTTP_status_codes] for signalling the outcome of requests
+* Connection [[keep alive|http://en.wikipedia.org/wiki/HTTP_persistent_connection]] is defined
+
 _Why is there no mention of device display settings?_
 
 It is our belief that relaying the filtering, waveform color, zoom level, grid settings, or any other such presentation-layer information is outside the scope of a format designed for machine consumption. Additionally, standards supporting those features violate the principles of separation of concerns, and burden both integrators and implementors. Better to do one thing and do it well.
