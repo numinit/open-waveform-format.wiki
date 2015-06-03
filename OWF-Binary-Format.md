@@ -1,6 +1,6 @@
 # Rationale
 
-The OWF binary format is designed to be smaller and less resource-intensive to parse than the JSON format. It is also extremely well-suited to pub-sub usecases where a client only cares about messages from a set of channels: the client can skip unpacking channels it doesn't need to worry about.
+The OWF binary format is designed to be smaller and less resource-intensive than the JSON format. It is also extremely well-suited to pub-sub usecases where a client only cares about messages from a set of channels: the client can skip unpacking channels it doesn't need to worry about.
 
 # Transport layer
 
@@ -10,13 +10,14 @@ HTTP works as a transport layer. It is easy to create clients that can process O
 
 `application/x-owf+binary`
 
-# Types
+# Primitive types
 
 |Type|Description|
 |:---|:----------|
 |`u{8,16,32,64}`|Unsigned integer|
 |`s{8,16,32,64}`|Signed integer|
 |`f64`|IEEE 754 double-precision floating-point|
+|`t64`|64-bit time, see below|
 
 **All types are big-endian (network byte order).** No exceptions. The entire packet is 4-byte aligned.
 
@@ -81,8 +82,8 @@ typedef struct owf_namespace {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`u32`|`length`|Total length in bytes of this namespace's data, including the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
-|`owf_time_t`|`d0`|The UNIX epoch timestamp at which this waveform started, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
-|`owf_time_t`|`dt`|The duration that this namespace covers, in milliseconds. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
+|`t64`|`d0`|The UNIX epoch timestamp at which this waveform started, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
+|`t64`|`dt`|The duration that this namespace covers, in milliseconds. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
 |`owf_string_t`|`id`|The namespace ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`u32`|`signals_length`|Total length in bytes of the data in `signals`, including this length.|
 |`owf_signal_t[]`|`signals`|Variable number of signals.|
@@ -122,14 +123,14 @@ Event objects represent **monostable event data**. Events happen and are done, a
 
 ```c
 typedef struct owf_event {
-    owf_time_t time;
+    t64 time;
     owf_str_t description;
 } owf_event_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`owf_time_t`|`time`|The UNIX epoch timestamp at which this event happened, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
+|`t64`|`time`|The UNIX epoch timestamp at which this event happened, in milliseconds. Sample code for creating a suitable timestamp is provided below.|
 |`owf_string_t`|`description`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
@@ -146,21 +147,23 @@ typedef struct owf_str {
 |`u32`|`length`|Total length in bytes of this `owf_str_t`, plus the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned.|
 |`u8[]`|`bytes`|A variable number of bytes for the string's contents. Null-terminated. **Since the total length of an `owf_string_t` MUST be a multiple of 4 bytes, each string's `bytes` field must be padded with null bytes to the next greatest multiple of 4 bytes.**|
 
-## Time (`owf_time_t`)
+## Time (`t64`)
 
 Our timestamps are ALL **signed** 64-bit integers (`s64`), at 100ns resolution. To convert one of these timestamps to epoch seconds, divide by `10^7`.
 
 ### Example
 
-If the seconds of the UNIX timestamp (`tv_sec`) are `1433368538` and the nanoseconds (`tv_nsec`) are 924462000, the following hold:
+If the seconds of the UNIX timestamp (`tv_sec`) are `SSSSSSSSSS` and the nanoseconds (`tv_nsec`) are `NNNNNNN00`, the following hold:
 
 |Expression|Value|
 |:---------|:----|
-|`tv_sec`|`1433368538        `|
-|`tv_sec * 10000000`|`1433368538_0000000`|
-|`tv_nsec`|`924462000         `|
-|`tv_nsec / 100`|`9244620           `|
-|`owf_time_t (tv_sec * 10000000 + tv_nsec / 100)`|`1433368538_9244620`|
+|`tv_sec`|`SSSSSSSSSS        `|
+|`tv_sec * 10000000`|`SSSSSSSSSS0000000`|
+|`tv_nsec`|`NNNNNNN00         `|
+|`tv_nsec / 100`|`NNNNNNN           `|
+|`t64 (tv_sec * 10000000 + tv_nsec / 100)`|`SSSSSSSSSSNNNNNNN`|
+
+See below for C source that can be used to generate a timestamp of this format.
 
 # Appendix
 
