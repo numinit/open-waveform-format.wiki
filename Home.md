@@ -46,6 +46,8 @@ The HTTP protocol is well-tested, simple, documented, and has several features t
 * Well-defined and plentiful [[status codes|http://en.wikipedia.org/wiki/List_of_HTTP_status_codes] for signalling the outcome of requests
 * Connection [[keep alive|http://en.wikipedia.org/wiki/HTTP_persistent_connection]] is defined
 
+Reinventing these concepts in a fully-custom binary transport, or bolting them on after-the-fact to a textual format predating the Internet is counterproductive.
+
 _Why is there no mention of device display settings?_
 
 It is our belief that relaying the filtering, waveform color, zoom level, grid settings, or any other such presentation-layer information is outside the scope of a format designed for machine consumption. Additionally, standards supporting those features violate the principles of separation of concerns, and burden both integrators and implementors. Better to do one thing and do it well.
