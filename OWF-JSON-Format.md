@@ -58,11 +58,22 @@ Signal objects are of the form:
 
 ## Event Objects ##
 
-Event objects are used to signal reported events during the namespace's duration, such as a device alarm or diagnostic message. The contain the time of the event and a free-text explanation of the event. Event objects are of the form:
+Event objects are used to signal reported events during the namespace's duration, such as a diagnostic message. They contain the time of the event and a free-text explanation of the event. Event objects are of the form:
 
 ```json
 {
     "time": "2015-07-04T12:43:00.123",
+    "data": "P.O.S.T. COMPLETE"
+}
+```
+
+## Alarm Objects ##
+
+Alarm objects are used to signal reported alarms from a device. They contain the time of the alarm and a free-text explanation of the alarm. Alarm objects are of the form:
+
+```json
+{
+    "time": "2015-07-05T12:43:00.123",
     "data": "SPO2 LO 43"
 }
 ```
@@ -88,7 +99,8 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
 							"data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
 						}
 					],
-					"events": [
+                                        "events": [],
+					"alarms": [
 						{
 							"time": "2015-07-04T12:43:00.123",
 							"data": "SPO2 LO 43"
@@ -122,7 +134,8 @@ Notice that signals or events may have length 0, and also that the clever resear
 							"data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
 						}
 					],
-					"events": [
+                                        "events": [],
+					"alarms": [
 						{
 							"time": "2015-07-04T12:43:00.123",
 							"data": "SPO2 LO 43"
@@ -153,7 +166,8 @@ Notice that signals or events may have length 0, and also that the clever resear
 							"time": "2015-07-04T12:44:03",
 							"data": "POWER GOOD"
 						},
-					]
+					],
+                                        "alarms": []
 				}
 			]
 		},
@@ -181,7 +195,8 @@ Notice that signals or events may have length 0, and also that the clever resear
 							"time": "2015-07-04T12:44:03",
 							"data": "{ \"msg\" : \"ping\"}"
 						},
-					]
+					],
+                                        "alarms": []
 				},
 				{
 					"id": "Pressure Sensor",
@@ -194,8 +209,8 @@ Notice that signals or events may have length 0, and also that the clever resear
 							"data": [ "20.5" ]
 						}
 					],
-					"events": [
-					]
+					"events": [],
+                                        "alarms": []
 				}
 			]
 		}
