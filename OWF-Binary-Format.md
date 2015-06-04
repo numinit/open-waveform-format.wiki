@@ -23,7 +23,7 @@ HTTP can be used as a transport layer. However, it is also easy to create client
 
 # Layout (OWF v1)
 
-The following document describes the layout of an OWF v1 packet.
+The following document describes the layout of an OWF v1 packet. **Note that these structures are NOT valid C. They are "C-like."**
 
 ## Header (`owf_header_t`)
 
