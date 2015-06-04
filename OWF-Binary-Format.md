@@ -200,10 +200,7 @@ This C source creates a 100ns resolution timestamp, with the least significant d
 
 int64_t owf_time_now_posix() {
     struct timespec ts;
-    if (clock_gettime(CLOCK_REALTIME, &ts) < 0) {
-        /* TODO: Handle this somehow */
-        exit(1);
-    }
+    clock_gettime(CLOCK_REALTIME, &ts);
     return ts.tv_sec * 10000000LL + ts.tv_nsec / 100LL;
 }
 
