@@ -172,12 +172,49 @@ See below for C source that can be used to generate a timestamp of this format.
 This C source creates a 100ns resolution timestamp, with the least significant digit truncated to the nearest multiple of 100ns.
 
 ```c
+/* On POSIX systems... */
 #include <sys/time.h>
+#include <stdint.h>
 
-s64 owf_time_now() {
+int64_t owf_time_now_posix() {
     struct timeval tv;
     gettimeofday(&tv, NULL);
     return tv.tv_sec * 10000000LL + tv.tv_nsec / 100LL;
+}
+
+/* On Windows systems... */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdint.h>
+
+int64_t owf_time_now_win() {
+    SYSTEMTIME st;
+    SYSTEMTIME now = {}, epoch = {};
+    FILETIME now_FT_time = {}, epoch_FT_time = {};
+    ULARGE_INTEGER now_uint64, epoch_uint64 = {};
+
+    /* calculate the Unix epoch offset */
+    epoch.wDay = 1;
+    epoch.wDayOfWeek = 0;
+    epoch.wHour = 0;
+    epoch.wMilliseconds = 0;
+    epoch.wMinute = 0;
+    epoch.wMonth = 1;
+    epoch.wSecond = 0;
+    epoch.wYear = 1970;
+
+    SystemTimeToFileTime(&epoch, &epoch_FT_time);
+    epoch_uint64.HighPart = epoch_FT_time.dwHighDateTime;
+    epoch_uint64.LowPart = epoch_FT_time.dwLowDateTime;
+
+    /* get current time */
+    GetSystemTime(&now);
+    SystemTimeToFileTime(&now, &now_FT_time);
+    now_uint64.HighPart = now_FT_time.dwHighDateTime;
+    now_uint64.LowPart = now_FT_time.dwLowDateTime;
+
+    /* offset the current time to compensate for epoch */
+    return ((int64_t)now_uint64.QuadPart) - ((int64_t)epoch_uint64.QuadPart);
 }
 ```
 
