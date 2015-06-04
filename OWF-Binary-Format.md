@@ -40,7 +40,7 @@ typedef struct owf_header {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`u32`|`magic`|32-bit magic value (`0x4f574631`: in big endian, this is ASCII `OWF1` for OWF v1.|
-|`u32`|`length`|Total length of the packet, including the magic and this length field. This is the length of the remainder of the packet (all bytes after the `length` field) plus 8 bytes for `magic` and `length`.|
+|`u32`|`length`|Total length of the packet, excluding the magic and this length field. This is the length of the remainder of the packet, so the total packet length is this length plus 8.|
 |`owf_channel_t[]`|`channels`|Variable number of channels.|
 
 ## Channel (`owf_channel_t`)
@@ -57,7 +57,7 @@ typedef struct owf_channel {
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`u32`|`length`|Total length in bytes of this channel's data, including the length field. Offset the start of the channel by `length` bytes to point to the next channel.|
+|`u32`|`length`|Total length in bytes of this channel's data, excluding the length field. Offset the start of the channel by `length` bytes to point to the next channel.|
 |`owf_string_t`|`id`|The channel ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`owf_namespace_t[]`|`namespaces`|Variable number of namespaces.|
 
@@ -84,15 +84,15 @@ typedef struct owf_namespace {
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`u32`|`length`|Total length in bytes of this namespace's data, including the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
+|`u32`|`length`|Total length in bytes of this namespace's data, excluding the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
 |`t64`|`d0`|The UNIX epoch timestamp at which this waveform started, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
 |`t64`|`dt`|The duration that this namespace covers, with 100ns precision. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
 |`owf_string_t`|`id`|The namespace ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
-|`u32`|`signals_length`|Total length in bytes of the data in `signals`, including this length.|
+|`u32`|`signals_length`|Total length in bytes of the data in `signals`, excluding this length.|
 |`owf_signal_t[]`|`signals`|Variable number of signals.|
-|`u32`|`events_length`|Total length in bytes of the data in `events`, including this length.|
+|`u32`|`events_length`|Total length in bytes of the data in `events`, excluding this length.|
 |`owf_event_t[]`|`events`|Variable number of events.|
-|`u32`|`alarms_length`|Total length in bytes of the data in `alarms`, including this length.|
+|`u32`|`alarms_length`|Total length in bytes of the data in `alarms`, excluding this length.|
 |`owf_alarm_t[]`|`alarms`|Variable number of alarms.|
 
 ## Signal (`owf_signal_t`)
@@ -116,10 +116,10 @@ typedef struct owf_signal {
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`u32`|`length`|Total length in bytes of this signal's data, including the length field. Offset the start of the signal by `length` bytes to point to the next signal.|
+|`u32`|`length`|Total length in bytes of this signal's data, excluding the length field. Offset the start of the signal by `length` bytes to point to the next signal.|
 |`owf_string_t`|`id`|A string identifier for this signal. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`owf_string_t`|`unit`|A string identifier for this signal's unit. Units of measure are as defined by [The Unified Code For Units Of Measure](http://unitsofmeasure.org/ucum.html#section-Base-Units). **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
-|`u32`|`sample_length`|The length in bytes of `samples`, including this length.|
+|`u32`|`sample_length`|The length in bytes of `samples`, excluding this length.|
 |`f64[]`|`samples`|The sample data.|
 
 ## Event (`owf_event_t`)
@@ -129,14 +129,14 @@ Event objects represent **one-shot event data**. Events happen and are done, as 
 ```c
 typedef struct owf_event {
     t64 time;
-    owf_str_t description;
+    owf_str_t data;
 } owf_event_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
 |`t64`|`time`|The UNIX epoch timestamp at which this event happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
-|`owf_string_t`|`description`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+|`owf_string_t`|`data`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## Alarm (`owf_alarm_t`)
 
@@ -145,14 +145,14 @@ Alarm objects represent **one-shot alarm data**. Alarms are important events. Th
 ```c
 typedef struct owf_alarm {
     t64 time;
-    owf_str_t description;
+    owf_str_t data;
 } owf_alarm_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
 |`t64`|`time`|The UNIX epoch timestamp at which this alarm happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
-|`owf_string_t`|`description`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+|`owf_string_t`|`data`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
 
@@ -165,7 +165,7 @@ typedef struct owf_str {
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`u32`|`length`|Total length in bytes of this `owf_str_t`, plus the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned. Includes any null-terminators that have been added.|
+|`u32`|`length`|Total length in bytes of this `owf_str_t`, excluding the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned. Includes any null-terminators that have been added.|
 |`u8[]`|`bytes`|A variable number of bytes for the string's contents. Null-terminated. **Since the total length of an `owf_string_t` MUST be a multiple of 4 bytes, each string's `bytes` field must be padded with null bytes to the next greatest multiple of 4 bytes.**|
 
 ## Time (`t64`)
