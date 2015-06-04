@@ -34,7 +34,8 @@ The namespace objects for a channel typically correspond to a single data acquis
 	"t0": "2015-07-04T12:43:00.123",
 	"dt": 3000.0,
 	"signals": [ ... ],
-	"events": [ ... ]
+	"events": [ ... ],
+        "alarms": [ ... ]
 }
 ```
 
