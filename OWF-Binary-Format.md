@@ -85,7 +85,7 @@ typedef struct owf_namespace {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`u32`|`length`|Total length in bytes of this namespace's data, excluding the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
-|`t64`|`d0`|The UNIX epoch timestamp at which this waveform started, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`t64`|`t0`|The UNIX epoch timestamp at which this waveform started, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
 |`t64`|`dt`|The duration that this namespace covers, with 100ns precision. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
 |`owf_string_t`|`id`|The namespace ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`u32`|`signals_length`|Total length in bytes of the data in `signals`, excluding this length.|
