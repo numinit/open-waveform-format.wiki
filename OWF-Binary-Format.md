@@ -40,7 +40,7 @@ typedef struct owf_header {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`u32`|`magic`|32-bit magic value (`0x4f574631`: in big endian, this is ASCII `OWF1` for OWF v1.|
-|`u32`|`length`|Total length of the packet, excluding the magic and this length field. This is the length of the remainder of the packet, so the total packet length is this length plus 8.|
+|`u32`|`length`|Total length of the packet, excluding the magic and this length field. This is the length of the remainder of the packet, so the total packet length is this length plus 8 bytes.|
 |`owf_channel_t[]`|`channels`|Variable number of channels.|
 
 ## Channel (`owf_channel_t`)
