@@ -99,7 +99,7 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
 							"data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
 						}
 					],
-                                        "events": [],
+					"events": [],
 					"alarms": [
 						{
 							"time": "2015-07-04T12:43:00.123",
@@ -134,7 +134,7 @@ Notice that signals or events may have length 0, and also that the clever resear
 							"data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
 						}
 					],
-                                        "events": [],
+					"events": [],
 					"alarms": [
 						{
 							"time": "2015-07-04T12:43:00.123",
@@ -167,7 +167,7 @@ Notice that signals or events may have length 0, and also that the clever resear
 							"data": "POWER GOOD"
 						},
 					],
-                                        "alarms": []
+					"alarms": []
 				}
 			]
 		},
@@ -196,7 +196,7 @@ Notice that signals or events may have length 0, and also that the clever resear
 							"data": "{ \"msg\" : \"ping\"}"
 						},
 					],
-                                        "alarms": []
+					"alarms": []
 				},
 				{
 					"id": "Pressure Sensor",
@@ -210,7 +210,7 @@ Notice that signals or events may have length 0, and also that the clever resear
 						}
 					],
 					"events": [],
-                                        "alarms": []
+					"alarms": []
 				}
 			]
 		}
