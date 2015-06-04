@@ -165,7 +165,7 @@ typedef struct owf_str {
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`u32`|`length`|Total length in bytes of this `owf_str_t`, plus the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned.|
+|`u32`|`length`|Total length in bytes of this `owf_str_t`, plus the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned. Includes any null-terminators that have been added.|
 |`u8[]`|`bytes`|A variable number of bytes for the string's contents. Null-terminated. **Since the total length of an `owf_string_t` MUST be a multiple of 4 bytes, each string's `bytes` field must be padded with null bytes to the next greatest multiple of 4 bytes.**|
 
 ## Time (`t64`)
