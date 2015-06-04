@@ -121,7 +121,7 @@ Notice that signals or events may have length 0, and also that the clever resear
 ```json
 {
     "channels": [
-        {    
+        {
             "id": "bed 1",
             "namespaces": [
                 {
@@ -132,7 +132,17 @@ Notice that signals or events may have length 0, and also that the clever resear
                         {
                             "id": "ECG_LEAD_2",
                             "units": "mV",
-                            "data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
+                            "data": [
+                                "0.5",
+                                "0.5",
+                                "2",
+                                "6",
+                                "-2",
+                                "-0.5",
+                                "4",
+                                "1",
+                                "0.4"
+                            ]
                         }
                     ],
                     "events": [],
@@ -147,17 +157,16 @@ Notice that signals or events may have length 0, and also that the clever resear
                         }
                     ]
                 }
-            ]        
+            ]
         },
-        {    
+        {
             "id": "bed 2",
             "namespaces": [
                 {
                     "id": "DRAGER_VENT",
                     "t0": "2015-07-04T12:43:00.123",
                     "dt": 0,
-                    "signals": [
-                    ],
+                    "signals": [],
                     "events": [
                         {
                             "time": "2015-07-04T12:43:03",
@@ -166,13 +175,13 @@ Notice that signals or events may have length 0, and also that the clever resear
                         {
                             "time": "2015-07-04T12:44:03",
                             "data": "POWER GOOD"
-                        },
+                        }
                     ],
                     "alarms": []
                 }
             ]
         },
-        {    
+        {
             "id": "RICE_RESEARCH_RPI_2",
             "namespaces": [
                 {
@@ -183,31 +192,43 @@ Notice that signals or events may have length 0, and also that the clever resear
                         {
                             "id": "left_channel",
                             "units": "dB",
-                            "data": [ "-20.5", "-18.5", "-3.2", "-14" ]
+                            "data": [
+                                "-20.5",
+                                "-18.5",
+                                "-3.2",
+                                "-14"
+                            ]
                         },
                         {
                             "id": "right_channel",
                             "units": "dB",
-                            "data": [ "-20.5", "-18.5", "-3.2", "-14" ]
+                            "data": [
+                                "-20.5",
+                                "-18.5",
+                                "-3.2",
+                                "-14"
+                            ]
                         }
                     ],
                     "events": [
                         {
                             "time": "2015-07-04T12:44:03",
                             "data": "{ \"msg\" : \"ping\"}"
-                        },
+                        }
                     ],
                     "alarms": []
                 },
                 {
                     "id": "Pressure Sensor",
                     "t0": "2015-07-04T12:1:00.123",
-                    "dt": 2000.0,
+                    "dt": 2000,
                     "signals": [
                         {
                             "id": "pressure",
                             "units": "pa",
-                            "data": [ "20.5" ]
+                            "data": [
+                                "20.5"
+                            ]
                         }
                     ],
                     "events": [],
