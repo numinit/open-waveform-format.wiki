@@ -22,7 +22,9 @@ _Signals_ are streams of data from a namespace, like a blood pressure or ECG lea
 
 _Samples_ are scalar samples (floats) of some value of interest. They are equally-spaced on the open-ended interval [ `t0`, `t0`+`dt`). Their value is specified by their parent signal's unit.
 
-_Events_ are discrete happenings on a given namespaces, like a device alarm or maintenance notice. They are made up of a reporting time and a textual message.
+_Events_ are discrete happenings on a given namespaces. They are made up of a reporting time and a textual message.
+
+_Alarms_ are important events, like a device alarm.
 
 Units of measure are as defined by [[The Unified Code For Units Of Measure|http://unitsofmeasure.org/ucum.html#section-Base-Units]].
 
