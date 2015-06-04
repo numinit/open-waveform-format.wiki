@@ -75,7 +75,10 @@ typedef struct owf_namespace {
     owf_signal_t signals[];
 
     u32 events_length;
-    owf_event_t  events[];
+    owf_event_t events[];
+
+    u32 alarms_length;
+    owf_alarm_t alarms[];
 } owf_namespace_t;
 ```
 
@@ -83,16 +86,18 @@ typedef struct owf_namespace {
 |:---|:----|:----------|
 |`u32`|`length`|Total length in bytes of this namespace's data, including the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
 |`t64`|`d0`|The UNIX epoch timestamp at which this waveform started, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
-|`t64`|`dt`|The duration that this namespace covers, in milliseconds. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
+|`t64`|`dt`|The duration that this namespace covers, with 100ns precision. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
 |`owf_string_t`|`id`|The namespace ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`u32`|`signals_length`|Total length in bytes of the data in `signals`, including this length.|
 |`owf_signal_t[]`|`signals`|Variable number of signals.|
 |`u32`|`events_length`|Total length in bytes of the data in `events`, including this length.|
 |`owf_event_t[]`|`events`|Variable number of events.|
+|`u32`|`alarms_length`|Total length in bytes of the data in `alarms`, including this length.|
+|`owf_alarm_t[]`|`alarms`|Variable number of alarms.|
 
 ## Signal (`owf_signal_t`)
 
-Signal objects represent **astable wave data**, and [correspond to a signal ID, unit of measure, and array of scalar signals](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#signal-objects).
+Signal objects represent **periodic wave data**, and [correspond to a signal ID, unit of measure, and array of scalar signals](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#signal-objects).
 
 Units of measure are as defined by [The Unified Code For Units Of Measure](http://unitsofmeasure.org/ucum.html#section-Base-Units).
 
@@ -119,7 +124,7 @@ typedef struct owf_signal {
 
 ## Event (`owf_event_t`)
 
-Event objects represent **monostable event data**. Events happen and are done, as opposed to waveforms, which contain many samples happening over an open interval.
+Event objects represent **one-shot event data**. Events happen and are done, as opposed to waveforms, which contain many samples happening over an open interval.
 
 ```c
 typedef struct owf_event {
@@ -131,6 +136,22 @@ typedef struct owf_event {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`t64`|`time`|The UNIX epoch timestamp at which this event happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`owf_string_t`|`description`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+
+## Alarm (`owf_alarm_t`)
+
+Alarm objects represent **one-shot alarm data**. Alarms are important events. This struct is currently the same as the `owf_event_t` struct, but is provided separately for expandability.
+
+```c
+typedef struct owf_alarm {
+    t64 time;
+    owf_str_t description;
+} owf_alarm_t;
+```
+
+|Type|Field|Description|
+|:---|:----|:----------|
+|`t64`|`time`|The UNIX epoch timestamp at which this alarm happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
 |`owf_string_t`|`description`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
@@ -173,13 +194,17 @@ This C source creates a 100ns resolution timestamp, with the least significant d
 
 ```c
 /* On POSIX systems... */
-#include <sys/time.h>
 #include <stdint.h>
+#include <stdlib.h>
+#include <time.h>
 
 int64_t owf_time_now_posix() {
-    struct timeval tv;
-    gettimeofday(&tv, NULL);
-    return tv.tv_sec * 10000000LL + tv.tv_nsec / 100LL;
+    struct timespec ts;
+    if (clock_gettime(CLOCK_REALTIME, &ts) < 0) {
+        /* TODO: Handle this somehow */
+        exit(1);
+    }
+    return ts.tv_sec * 10000000LL + ts.tv_nsec / 100LL;
 }
 
 /* On Windows systems... */
