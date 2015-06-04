@@ -1,1 +1,1 @@
-This is the OWF spec, which is still in development.
+This is the OWF spec wiki. OWF is a waveform format defined in both binary and JSON.
