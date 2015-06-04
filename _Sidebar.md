@@ -1,1 +1,1 @@
-Hey! This is the OWF spec, which is still in development.
+This is the OWF spec, which is still in development.
