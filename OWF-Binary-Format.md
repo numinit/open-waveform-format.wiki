@@ -58,7 +58,8 @@ typedef struct owf_channel {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`u32`|`length`|Total length in bytes of this channel's data, including the length field. Offset the start of the channel by `length` bytes to point to the next channel.|
-|`owf_string_t`|`id`|The channel ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
+|`owf_string_t`|`id`|The channel ID.
+**Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`owf_namespace_t[]`|`namespaces`|Variable number of namespaces.|
 
 ## Namespace (`owf_namespace_t`)
