@@ -105,7 +105,6 @@ Samples are 64-bit floating point numbers, including the full range of `NaN`, `I
 
 ```c
 typedef struct owf_signal {
-    u32 length;
     owf_string_t id;
     owf_string_t unit;
     
@@ -116,7 +115,6 @@ typedef struct owf_signal {
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`u32`|`length`|Total length in bytes of this signal's data, excluding the length field. Offset the start of the signal by `length` bytes to point to the next signal.|
 |`owf_string_t`|`id`|A string identifier for this signal. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`owf_string_t`|`unit`|A string identifier for this signal's unit. Units of measure are as defined by [The Unified Code For Units Of Measure](http://unitsofmeasure.org/ucum.html#section-Base-Units). **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`u32`|`sample_length`|The length in bytes of `samples`, excluding this length.|
