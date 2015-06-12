@@ -25,6 +25,8 @@ HTTP can be used as a transport layer. However, it is also easy to create client
 
 The following document describes the layout of an OWF v1 packet. **Note that these structures are NOT valid C. They are "C-like."**
 
+If a length is zero, that indicates that there is no more data of a given type after it.
+
 ## Header (`owf_header_t`)
 
 This is the header for an OWF packet.
