@@ -5,6 +5,8 @@
 
 All timestamps are in [[RFC3339|https://www.ietf.org/rfc/rfc3339.txt]] format.
 
+Keys for empty arrays can be omitted.
+
 # Layout #
 
 The top-level of the JSON encoding of the OWF looks like a collection of channel objects:
