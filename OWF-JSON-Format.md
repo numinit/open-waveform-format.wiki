@@ -74,12 +74,16 @@ Event objects are used to signal reported events during the namespace's duration
 
 ## Alarm Objects ##
 
-Alarm objects are used to signal reported alarms from a device. They contain the time of the alarm and a free-text explanation of the alarm. Alarm objects are of the form:
+Alarm objects are used to signal reported alarms from a device. They contain the time of the alarm, a duration, an integer level, an integer volume (how "loud" the alarm is within the alarm's level), a free-text type, and a free-text explanation of the alarm. Alarm objects are of the form:
 
 ```json
 {
-    "time": "2015-07-05T12:43:00.123",
-    "data": "SPO2 LO 43"
+    "t0": "2015-07-05T12:43:00.123",
+    "dt": 3000.0,
+    "level": 0,
+    "volume": 255,
+    "type": "SPO2 LO",
+    "data": "43"
 }
 ```
 
