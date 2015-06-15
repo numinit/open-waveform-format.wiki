@@ -3,9 +3,11 @@
 
 # Notes #
 
-All timestamps are in [[RFC3339|https://www.ietf.org/rfc/rfc3339.txt]] format.
+* All timestamps are in [[RFC3339|https://www.ietf.org/rfc/rfc3339.txt]] format.
+  * Note that how we store time in JSON is different than how we store time in the binary format, since there can be an arbitrary number of decimal places in the RFC3339 format.
+  * Likewise, durations in the JSON format are simply millisecond-precision values that can be interpreted as numbers to give fractional durations. If you need more precision from the JSON format, extend your timestamp out to fill more decimal places and use the duration's decimal component.
 
-Keys for empty arrays can be omitted.
+* Keys for empty arrays can be omitted.
 
 # Layout #
 
