@@ -128,30 +128,32 @@ Event objects represent **one-shot event data**. Events happen and are done, as 
 
 ```c
 typedef struct owf_event {
-    t64 time;
+    t64 t0;
     owf_str_t data;
 } owf_event_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`t64`|`time`|The UNIX epoch timestamp at which this event happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`t64`|`t0`|The UNIX epoch timestamp at which this event happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
 |`owf_string_t`|`data`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## Alarm (`owf_alarm_t`)
 
-Alarm objects represent **one-shot alarm data**. Alarms are important events. This struct is currently the same as the `owf_event_t` struct, but is provided separately for expandability.
+Alarm objects represent **alarm data containing a duration**. Alarms are ongoing events, and carry information about the duration of the alarm, as well as the alarm level.
 
 ```c
 typedef struct owf_alarm {
-    t64 time;
+    t64 t0, dt;
+    u8 level, volume, _reserved_0, _reserved_1;
     owf_str_t data;
 } owf_alarm_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`t64`|`time`|The UNIX epoch timestamp at which this alarm happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`t64`|`t0`|The UNIX epoch timestamp at which this alarm happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`t64`|`dt`|The duration for which this alarm has been ongoing, with 100ns precision.|
 |`owf_string_t`|`data`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
