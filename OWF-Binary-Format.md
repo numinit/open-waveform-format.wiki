@@ -154,6 +154,10 @@ typedef struct owf_alarm {
 |:---|:----|:----------|
 |`t64`|`t0`|The UNIX epoch timestamp at which this alarm happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
 |`t64`|`dt`|The duration for which this alarm has been ongoing, with 100ns precision.|
+|`u8`|`level`|The level of the alarm. Levels are user-defined.|
+|`u8`|`volume`|The volume (or "loudness") of the alarm. Volumes are user-defined.|
+|`u8`|`_reserved_1`|Reserved to pad this field to 32 bits. Set to zero.|
+|`u8`|`_reserved_2`|Reserved to pad this field to 32 bits. Set to zero.|
 |`owf_string_t`|`data`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
