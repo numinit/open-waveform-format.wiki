@@ -94,25 +94,46 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
 ```json
 {
     "channels": [
-        {    
-            "id": "bed 1",
+        {
+            "id": "BED_42",
             "namespaces": [
                 {
                     "id": "GEWAVE",
-                    "t0": "2015-07-04T12:43:00.123",
-                    "dt": 3000.0,
+                    "t0": "2015-06-04T16:59:04.3018100",
+                    "dt": 3000,
                     "signals": [
                         {
                             "id": "ECG_LEAD_2",
                             "units": "mV",
-                            "data": [ "0.5", "0.5", "2", "6", "-2", "-0.5", "4", "1", "0.4"]
+                            "data": [
+                                "-Infinity",
+                                "-3.0",
+                                "-2.0",
+                                "-1.0",
+                                "0.0",
+                                "NaN",
+                                "0.0",
+                                "1.0",
+                                "2.0",
+                                "3.0",
+                                "Infinity"
+                            ]
                         }
                     ],
-                    "events": [],
+                    "events": [
+                        {
+                            "time": "2015-06-04T16:59:04.3018350",
+                            "data": "POST OK"
+                        }
+                    ],
                     "alarms": [
                         {
-                            "time": "2015-07-04T12:43:00.123",
-                            "data": "SPO2 LO 43"
+                            "t0": "2015-06-04T11:59:04.3018450",
+                            "dt": 5000.12345,
+                            "level": 0,
+                            "volume": 255,
+                            "type": "SPO2 LO",
+                            "data": "43"
                         }
                     ]
                 }
@@ -130,50 +151,99 @@ Notice that signals or events may have length 0, and also that the clever resear
 {
     "channels": [
         {
-            "id": "bed 1",
+            "id": "BED_42",
             "namespaces": [
                 {
                     "id": "GEWAVE",
-                    "t0": "2015-07-04T12:43:00.123",
-                    "dt": 3000,
+                    "t0": "2015-06-04T17:05:53.2608660",
+                    "dt": 1000.12345,
                     "signals": [
                         {
                             "id": "ECG_LEAD_2",
                             "units": "mV",
                             "data": [
-                                "0.5",
-                                "0.5",
-                                "2",
-                                "6",
-                                "-2",
-                                "-0.5",
-                                "4",
-                                "1",
-                                "0.4"
+                                "-Infinity",
+                                "-3.0",
+                                "-2.0",
+                                "-1.0",
+                                "0.0",
+                                "NaN",
+                                "0.0",
+                                "1.0",
+                                "2.0",
+                                "3.0",
+                                "Infinity"
+                            ]
+                        },
+                        {
+                            "id": "HR_SENSOR",
+                            "units": "bpm",
+                            "data": [
+                                "80",
+                                "82",
+                                "83",
+                                "81",
+                                "80",
+                                "0",
+                                "0"
                             ]
                         }
                     ],
-                    "events": [],
-                    "alarms": [
+                    "events": [
                         {
-                            "time": "2015-07-04T12:43:00.123",
-                            "data": "SPO2 LO 43"
+                            "time": "2015-06-04T17:05:53.2608900",
+                            "data": "POST OK"
                         },
                         {
-                            "time": "2015-07-04T12:43:30",
-                            "data": "ASYSTOLE"
+                            "time": "2015-06-04T17:05:53.2608950",
+                            "data": "PING"
+                        }
+                    ],
+                    "alarms": [
+                        {
+                            "t0": "2015-06-04T11:59:04.3018450",
+                            "dt": 2000.12345,
+                            "level": 0,
+                            "volume": 255,
+                            "type": "SPO2 LO",
+                            "data": "43"
+                        },
+                        {
+                            "t0": "2015-06-04T12:05:53.2609050",
+                            "dt": 3000.12345,
+                            "level": 255,
+                            "volume": 255,
+                            "type": "ASYSTOLE",
+                            "data": ""
                         }
                     ]
+                },
+                {
+                    "id": "DRAGER_VENT",
+                    "t0": "2015-06-04T17:05:53.2609110",
+                    "dt": 4000.12345,
+                    "signals": [],
+                    "events": [
+                        {
+                            "time": "2015-06-04T17:05:53.2609150",
+                            "data": "POWER_GOOD"
+                        },
+                        {
+                            "time": "2015-06-04T17:05:53.2609200",
+                            "data": "PING"
+                        }
+                    ],
+                    "alarms": []
                 }
             ]
         },
         {
-            "id": "bed 2",
+            "id": "BED_43",
             "namespaces": [
                 {
                     "id": "DRAGER_VENT",
                     "t0": "2015-07-04T12:43:00.123",
-                    "dt": 0,
+                    "dt": 5000.12345,
                     "signals": [],
                     "events": [
                         {
@@ -195,7 +265,7 @@ Notice that signals or events may have length 0, and also that the clever resear
                 {
                     "id": "Audio Sensor",
                     "t0": "2015-07-04T12:42:00.123",
-                    "dt": 100,
+                    "dt": 6000.12345,
                     "signals": [
                         {
                             "id": "left_channel",
@@ -221,7 +291,7 @@ Notice that signals or events may have length 0, and also that the clever resear
                     "events": [
                         {
                             "time": "2015-07-04T12:44:03",
-                            "data": "{ \"msg\" : \"ping\"}"
+                            "data": "{\"msg\" : \"ping\"}"
                         }
                     ],
                     "alarms": []
@@ -229,7 +299,7 @@ Notice that signals or events may have length 0, and also that the clever resear
                 {
                     "id": "Pressure Sensor",
                     "t0": "2015-07-04T12:1:00.123",
-                    "dt": 2000,
+                    "dt": 7000.12345,
                     "signals": [
                         {
                             "id": "pressure",
