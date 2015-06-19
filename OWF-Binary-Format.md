@@ -158,7 +158,7 @@ typedef struct owf_alarm {
 |`u8`|`volume`|The volume (or "loudness") of the alarm. Volumes are user-defined.|
 |`u8`|`_reserved_1`|Reserved to pad this field to 32 bits. Set to zero.|
 |`u8`|`_reserved_2`|Reserved to pad this field to 32 bits. Set to zero.|
-|`owf_string_t`|`id`|The identifier of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+|`owf_string_t`|`message`|The message of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 |`owf_string_t`|`type`|The type of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
