@@ -146,7 +146,7 @@ Alarm objects represent **alarm data containing a duration**. Alarms are ongoing
 typedef struct owf_alarm {
     t64 t0, dt;
     u8 level, volume, _reserved_0, _reserved_1;
-    owf_str_t data;
+    owf_str_t type, data;
 } owf_alarm_t;
 ```
 
@@ -158,8 +158,8 @@ typedef struct owf_alarm {
 |`u8`|`volume`|The volume (or "loudness") of the alarm. Volumes are user-defined.|
 |`u8`|`_reserved_1`|Reserved to pad this field to 32 bits. Set to zero.|
 |`u8`|`_reserved_2`|Reserved to pad this field to 32 bits. Set to zero.|
-|`owf_string_t`|`message`|The message of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 |`owf_string_t`|`type`|The type of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+|`owf_string_t`|`data`|The message of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
 
