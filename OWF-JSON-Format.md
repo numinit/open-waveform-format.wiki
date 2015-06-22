@@ -67,7 +67,7 @@ Event objects are used to signal reported events during the namespace's duration
 
 ```json
 {
-    "time": "2015-07-04T12:43:00.123",
+    "t0": "2015-07-04T12:43:00.123",
     "message": "P.O.S.T. COMPLETE"
 }
 ```
@@ -122,7 +122,7 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
                     ],
                     "events": [
                         {
-                            "time": "2015-06-04T16:59:04.3018350",
+                            "t0": "2015-06-04T16:59:04.3018350",
                             "message": "POST OK"
                         }
                     ],
@@ -191,11 +191,11 @@ Notice that signals or events may have length 0, and also that the clever resear
                     ],
                     "events": [
                         {
-                            "time": "2015-06-04T17:05:53.2608900",
+                            "t0": "2015-06-04T17:05:53.2608900",
                             "message": "POST OK"
                         },
                         {
-                            "time": "2015-06-04T17:05:53.2608950",
+                            "t0": "2015-06-04T17:05:53.2608950",
                             "message": "PING"
                         }
                     ],
@@ -225,11 +225,11 @@ Notice that signals or events may have length 0, and also that the clever resear
                     "signals": [],
                     "events": [
                         {
-                            "time": "2015-06-04T17:05:53.2609150",
+                            "t0": "2015-06-04T17:05:53.2609150",
                             "message": "POWER_GOOD"
                         },
                         {
-                            "time": "2015-06-04T17:05:53.2609200",
+                            "t0": "2015-06-04T17:05:53.2609200",
                             "message": "PING"
                         }
                     ],
@@ -247,11 +247,11 @@ Notice that signals or events may have length 0, and also that the clever resear
                     "signals": [],
                     "events": [
                         {
-                            "time": "2015-07-04T12:43:03",
+                            "t0": "2015-07-04T12:43:03",
                             "message": "VENT PHONE HOME"
                         },
                         {
-                            "time": "2015-07-04T12:44:03",
+                            "t0": "2015-07-04T12:44:03",
                             "message": "POWER GOOD"
                         }
                     ],
@@ -290,7 +290,7 @@ Notice that signals or events may have length 0, and also that the clever resear
                     ],
                     "events": [
                         {
-                            "time": "2015-07-04T12:44:03",
+                            "t0": "2015-07-04T12:44:03",
                             "message": "{\"msg\" : \"ping\"}"
                         }
                     ],
