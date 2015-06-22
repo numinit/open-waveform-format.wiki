@@ -129,14 +129,14 @@ Event objects represent **one-shot event data**. Events happen and are done, as 
 ```c
 typedef struct owf_event {
     t64 t0;
-    owf_str_t data;
+    owf_str_t message;
 } owf_event_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
 |`t64`|`t0`|The UNIX epoch timestamp at which this event happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
-|`owf_string_t`|`data`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+|`owf_string_t`|`message`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## Alarm (`owf_alarm_t`)
 
@@ -146,7 +146,7 @@ Alarm objects represent **alarm data containing a duration**. Alarms are ongoing
 typedef struct owf_alarm {
     t64 t0, dt;
     u8 level, volume, _reserved_0, _reserved_1;
-    owf_str_t type, data;
+    owf_str_t type, message;
 } owf_alarm_t;
 ```
 
@@ -159,7 +159,7 @@ typedef struct owf_alarm {
 |`u8`|`_reserved_1`|Reserved to pad this field to 32 bits. Set to zero.|
 |`u8`|`_reserved_2`|Reserved to pad this field to 32 bits. Set to zero.|
 |`owf_string_t`|`type`|The type of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
-|`owf_string_t`|`data`|The message of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
+|`owf_string_t`|`message`|The message of the alarm, which can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## String (`owf_string_t`)
 
