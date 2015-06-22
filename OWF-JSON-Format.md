@@ -68,7 +68,7 @@ Event objects are used to signal reported events during the namespace's duration
 ```json
 {
     "time": "2015-07-04T12:43:00.123",
-    "data": "P.O.S.T. COMPLETE"
+    "message": "P.O.S.T. COMPLETE"
 }
 ```
 
@@ -83,7 +83,7 @@ Alarm objects are used to signal reported alarms from a device. They contain the
     "level": 0,
     "volume": 255,
     "type": "SPO2 LO",
-    "data": "43"
+    "message": "43"
 }
 ```
 
@@ -123,7 +123,7 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
                     "events": [
                         {
                             "time": "2015-06-04T16:59:04.3018350",
-                            "data": "POST OK"
+                            "message": "POST OK"
                         }
                     ],
                     "alarms": [
@@ -133,7 +133,7 @@ Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting devi
                             "level": 0,
                             "volume": 255,
                             "type": "SPO2 LO",
-                            "data": "43"
+                            "message": "43"
                         }
                     ]
                 }
@@ -192,11 +192,11 @@ Notice that signals or events may have length 0, and also that the clever resear
                     "events": [
                         {
                             "time": "2015-06-04T17:05:53.2608900",
-                            "data": "POST OK"
+                            "message": "POST OK"
                         },
                         {
                             "time": "2015-06-04T17:05:53.2608950",
-                            "data": "PING"
+                            "message": "PING"
                         }
                     ],
                     "alarms": [
@@ -206,7 +206,7 @@ Notice that signals or events may have length 0, and also that the clever resear
                             "level": 0,
                             "volume": 255,
                             "type": "SPO2 LO",
-                            "data": "43"
+                            "message": "43"
                         },
                         {
                             "t0": "2015-06-04T12:05:53.2609050",
@@ -214,7 +214,7 @@ Notice that signals or events may have length 0, and also that the clever resear
                             "level": 255,
                             "volume": 255,
                             "type": "ASYSTOLE",
-                            "data": ""
+                            "message": ""
                         }
                     ]
                 },
@@ -226,11 +226,11 @@ Notice that signals or events may have length 0, and also that the clever resear
                     "events": [
                         {
                             "time": "2015-06-04T17:05:53.2609150",
-                            "data": "POWER_GOOD"
+                            "message": "POWER_GOOD"
                         },
                         {
                             "time": "2015-06-04T17:05:53.2609200",
-                            "data": "PING"
+                            "message": "PING"
                         }
                     ],
                     "alarms": []
@@ -248,11 +248,11 @@ Notice that signals or events may have length 0, and also that the clever resear
                     "events": [
                         {
                             "time": "2015-07-04T12:43:03",
-                            "data": "VENT PHONE HOME"
+                            "message": "VENT PHONE HOME"
                         },
                         {
                             "time": "2015-07-04T12:44:03",
-                            "data": "POWER GOOD"
+                            "message": "POWER GOOD"
                         }
                     ],
                     "alarms": []
@@ -291,7 +291,7 @@ Notice that signals or events may have length 0, and also that the clever resear
                     "events": [
                         {
                             "time": "2015-07-04T12:44:03",
-                            "data": "{\"msg\" : \"ping\"}"
+                            "message": "{\"msg\" : \"ping\"}"
                         }
                     ],
                     "alarms": []
