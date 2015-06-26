@@ -175,6 +175,21 @@ typedef struct owf_str {
 |`u32`|`length`|Total length in bytes of this `owf_str_t`, excluding the `length` field. MUST be a multiple of 4 bytes, since OWF packets are 4-byte aligned. Includes any null-terminators that have been added.|
 |`u8[]`|`bytes`|A variable number of bytes for the string's contents. Null-terminated. **Since the total length of an `owf_string_t` MUST be a multiple of 4 bytes, each string's `bytes` field must be padded with null bytes to the next greatest multiple of 4 bytes.**|
 
+### Null termination
+
+If the string is 0 bytes long, add 0 null bytes after the string.
+
+Otherwise, add `4 - (strlen(s) % 4)` null bytes after the string to pad it to a 4-byte boundary:
+
+|strlen(s) % 4|number of null bytes|
+|:------------|:-------------------|
+|0|4|
+|1|3|
+|2|2|
+|3|1|
+
+**OWF decoders should not assume that any of these null bytes actually exist, as they are used for padding, not string termination.** Therefore, OWF decoders should properly null-terminate the strings that they read, if the language relies on null-termination to prevent buffer overflows.
+
 ## Time (`t64`)
 
 Our timestamps are ALL **signed** 64-bit integers (`s64`), at 100ns resolution. To convert one of these timestamps to epoch seconds, divide by `10^7`.
