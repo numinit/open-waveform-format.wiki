@@ -188,8 +188,6 @@ Otherwise, add `4 - (strlen(s) % 4)` null bytes after the string to pad it to a 
 |2|2|
 |3|1|
 
-**OWF decoders should not assume that any of these null bytes actually exist, as they are used for padding, not string termination.**
-
 Note that the last byte of the last 4-byte word of each string will never contain data, and should always be set to 0. If this is not the case, the decoder should signal an error condition.
 
 ## Time (`t64`)
