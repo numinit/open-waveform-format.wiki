@@ -17,7 +17,6 @@ HTTP can be used as a transport layer. However, it is also easy to create client
 |`u{8,16,32,64}`|Unsigned integer|
 |`s{8,16,32,64}`|Signed integer|
 |`f64`|IEEE 754 double-precision floating-point|
-|`t64`|64-bit time. [See below.](#time-t64)|
 
 **All types are big-endian (network byte order).** No exceptions. The entire packet is 4-byte aligned.
 
@@ -70,7 +69,7 @@ A namespace object for a channel corresponds to a single data acquisition device
 ```c
 typedef struct owf_namespace {
     u32 length;
-    t64 t0, dt;
+    owf_time_t t0, dt;
     owf_string_t id;
 
     u32 signals_length;
@@ -87,8 +86,8 @@ typedef struct owf_namespace {
 |Type|Field|Description|
 |:---|:----|:----------|
 |`u32`|`length`|Total length in bytes of this namespace's data, excluding the length field. Offset the start of the namespace by `length` bytes to point to the next namespace.|
-|`t64`|`t0`|The UNIX epoch timestamp at which this waveform started, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
-|`t64`|`dt`|The duration that this namespace covers, with 100ns precision. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
+|`owf_time_t`|`t0`|The UNIX epoch timestamp at which this waveform started, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`owf_time_t`|`dt`|The duration that this namespace covers, with 100ns precision. This namespace's signals' samples are assumed to be uniformly distributed in the open interval [`time`, `time + duration`).|
 |`owf_string_t`|`id`|The namespace ID. **Note:** `owf_string_t` is variable-length. Offset by its `length` field to get the next element in the struct.|
 |`u32`|`signals_length`|Total length in bytes of the data in `signals`, excluding this length.|
 |`owf_signal_t[]`|`signals`|Variable number of signals.|
@@ -128,14 +127,14 @@ Event objects represent **one-shot event data**. Events happen and are done, as 
 
 ```c
 typedef struct owf_event {
-    t64 t0;
+    owf_time_t t0;
     owf_str_t message;
 } owf_event_t;
 ```
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`t64`|`t0`|The UNIX epoch timestamp at which this event happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`owf_time_t`|`t0`|The UNIX epoch timestamp at which this event happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
 |`owf_string_t`|`message`|A description of the event that can be interpreted by the application. **Note:** `owf_string_t` is variable-length.|
 
 ## Alarm (`owf_alarm_t`)
@@ -144,7 +143,7 @@ Alarm objects represent **alarm data containing a duration**. Alarms are ongoing
 
 ```c
 typedef struct owf_alarm {
-    t64 t0, dt;
+    owf_time_tt0, dt;
     u8 level, volume, _reserved_0, _reserved_1;
     owf_str_t type, message;
 } owf_alarm_t;
@@ -152,8 +151,8 @@ typedef struct owf_alarm {
 
 |Type|Field|Description|
 |:---|:----|:----------|
-|`t64`|`t0`|The UNIX epoch timestamp at which this alarm happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
-|`t64`|`dt`|The duration for which this alarm has been ongoing, with 100ns precision.|
+|`owf_time_t`|`t0`|The UNIX epoch timestamp at which this alarm happened, in 100ns intervals. Sample code for creating a suitable timestamp is provided below.|
+|`owf_time_t`|`dt`|The duration for which this alarm has been ongoing, with 100ns precision.|
 |`u8`|`level`|The level of the alarm. Levels are user-defined.|
 |`u8`|`volume`|The volume (or "loudness") of the alarm. Volumes are user-defined.|
 |`u8`|`_reserved_1`|Reserved to pad this field to 32 bits. Set to zero.|
@@ -190,7 +189,7 @@ Otherwise, add `4 - (strlen(s) % 4)` null bytes after the string to pad it to a 
 
 Note that the last byte of the last 4-byte word of each string will never contain data, and should always be set to 0. If this is not the case, the decoder should signal an error condition.
 
-## Time (`t64`)
+## Time (`owf_time_t`)
 
 Our timestamps are ALL **signed** 64-bit integers (`s64`), at 100ns resolution. To convert one of these timestamps to epoch seconds, divide by `10^7`.
 
@@ -204,7 +203,7 @@ If the seconds of the UNIX timestamp (`tv_sec`) are `SSSSSSSSSS` and the nanosec
 |`tv_sec * 10000000`|`SSSSSSSSSS0000000`|
 |`tv_nsec`|`NNNNNNN00`|
 |`tv_nsec / 100`|`NNNNNNN`|
-|`t64 (tv_sec * 10000000 + tv_nsec / 100)`|`SSSSSSSSSSNNNNNNN`|
+|`owf_time_t (tv_sec * 10000000 + tv_nsec / 100)`|`SSSSSSSSSSNNNNNNN`|
 
 See below for C source that can be used to generate a timestamp of this format.
 
@@ -220,7 +219,7 @@ This C source creates a 100ns resolution timestamp, with the least significant d
 #include <stdlib.h>
 #include <time.h>
 
-int64_t owf_time_now_posix() {
+owf_time_t owf_time_now_posix() {
     struct timespec ts;
     clock_gettime(CLOCK_REALTIME, &ts);
     return ts.tv_sec * 10000000LL + ts.tv_nsec / 100LL;
@@ -231,7 +230,7 @@ int64_t owf_time_now_posix() {
 #include <mach/mach.h>
 #include <mach/clock.h>
 
-int64_t  owf_time_now_macos() {
+owf_time_t owf_time_now_macos() {
     clock_serv_t cclock;
     mach_timespec_t mts;
     host_get_clock_service(mach_host_self(), CALENDAR_CLOCK, &cclock);
@@ -246,7 +245,7 @@ int64_t  owf_time_now_macos() {
 #include <windows.h>
 #include <stdint.h>
 
-int64_t owf_time_now_windows() {
+owf_time_t owf_time_now_windows() {
     SYSTEMTIME now = {0}, epoch = {0};
     FILETIME now_ft = {0}, epoch_ft = {0};
     ULARGE_INTEGER now_uint64, epoch_uint64 = {0};
@@ -272,7 +271,7 @@ int64_t owf_time_now_windows() {
     now_uint64.LowPart = now_ft.dwLowDateTime;
 
     /* offset the current time to compensate for epoch */
-    return ((int64_t)now_uint64.QuadPart) - ((int64_t)epoch_uint64.QuadPart);
+    return ((owf_time_t)now_uint64.QuadPart) - ((owf_time_t)epoch_uint64.QuadPart);
 }
 ```
 
