@@ -226,16 +226,30 @@ int64_t owf_time_now_posix() {
     return ts.tv_sec * 10000000LL + ts.tv_nsec / 100LL;
 }
 
+/* On Mac OS... */
+#include <CoreServices/CoreServices.h>
+#include <mach/mach.h>
+#include <mach/clock.h>
+
+int64_t  owf_time_now_macos() {
+    clock_serv_t cclock;
+    mach_timespec_t mts;
+    host_get_clock_service(mach_host_self(), CALENDAR_CLOCK, &cclock);
+    clock_get_time(cclock, &mts);
+    mach_port_deallocate(mach_task_self(), cclock);
+
+    return mts.tv_sec * 10000000LL + mts.tv_nsec / 100LL;
+}
+
 /* On Windows systems... */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <stdint.h>
 
-int64_t owf_time_now_win() {
-    SYSTEMTIME st;
-    SYSTEMTIME now = {}, epoch = {};
-    FILETIME now_FT_time = {}, epoch_FT_time = {};
-    ULARGE_INTEGER now_uint64, epoch_uint64 = {};
+int64_t owf_time_now_windows() {
+    SYSTEMTIME now = {0}, epoch = {0};
+    FILETIME now_ft = {0}, epoch_ft = {0};
+    ULARGE_INTEGER now_uint64, epoch_uint64 = {0};
 
     /* calculate the Unix epoch offset */
     epoch.wDay = 1;
@@ -247,15 +261,15 @@ int64_t owf_time_now_win() {
     epoch.wSecond = 0;
     epoch.wYear = 1970;
 
-    SystemTimeToFileTime(&epoch, &epoch_FT_time);
-    epoch_uint64.HighPart = epoch_FT_time.dwHighDateTime;
-    epoch_uint64.LowPart = epoch_FT_time.dwLowDateTime;
+    SystemTimeToFileTime(&epoch, &epoch_ft);
+    epoch_uint64.HighPart = epoch_ft.dwHighDateTime;
+    epoch_uint64.LowPart = epoch_ft.dwLowDateTime;
 
     /* get current time */
     GetSystemTime(&now);
-    SystemTimeToFileTime(&now, &now_FT_time);
-    now_uint64.HighPart = now_FT_time.dwHighDateTime;
-    now_uint64.LowPart = now_FT_time.dwLowDateTime;
+    SystemTimeToFileTime(&now, &now_ft);
+    now_uint64.HighPart = now_ft.dwHighDateTime;
+    now_uint64.LowPart = now_ft.dwLowDateTime;
 
     /* offset the current time to compensate for epoch */
     return ((int64_t)now_uint64.QuadPart) - ((int64_t)epoch_uint64.QuadPart);
