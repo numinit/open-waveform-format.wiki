@@ -89,7 +89,7 @@ Alarm objects are used to signal reported alarms from a device. They contain the
 
 # Examples #
 
-Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting device ("GEWAVE"), with 1 signal ("ECG LEAD 2"), and 1 event reported during collection ("SPO2 LO 43").
+Here's an example of 1 channel (collecting from "bed 1"), with 1 collecting device ("GEWAVE"), with 1 signal ("ECG LEAD 2"), 1 event reported during collection ("POST OK"), and 1 device alarm ("SPO2 LO 43").
 
 ```json
 {
