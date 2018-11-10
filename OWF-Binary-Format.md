@@ -46,7 +46,7 @@ typedef struct owf_header {
 
 ## Channel (`owf_channel_t`)
 
-A channel contains relevant data about a particular data source (patient, bed, etc). [Channels contain an ID and many namespaces.](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#channel-objects)
+A channel contains relevant data about a particular data source (patient, bed, etc). [Channels contain an ID and many namespaces.](https://github.com/numinit/open-waveform-format/wiki/OWF-JSON-Format#channel-objects)
 
 ```c
 typedef struct owf_channel {
@@ -64,7 +64,7 @@ typedef struct owf_channel {
 
 ## Namespace (`owf_namespace_t`)
 
-A namespace object for a channel corresponds to a single data acquisition device. This object contains a namespace ID, a starting time, and a duration. [Namespaces contain many signals and events.](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#namespace-objects)
+A namespace object for a channel corresponds to a single data acquisition device. This object contains a namespace ID, a starting time, and a duration. [Namespaces contain many signals and events.](https://github.com/numinit/open-waveform-format/wiki/OWF-JSON-Format#namespace-objects)
 
 ```c
 typedef struct owf_namespace {
@@ -98,7 +98,7 @@ typedef struct owf_namespace {
 
 ## Signal (`owf_signal_t`)
 
-Signal objects represent **periodic wave data**, and [correspond to a signal ID, unit of measure, and array of scalar signals](https://github.com/medicalinformaticscorp/open-waveform-format/wiki/OWF-JSON-Format#signal-objects).
+Signal objects represent **periodic wave data**, and [correspond to a signal ID, unit of measure, and array of scalar signals](https://github.com/numinit/open-waveform-format/wiki/OWF-JSON-Format#signal-objects).
 
 Units of measure are as defined by [The Unified Code For Units Of Measure](http://unitsofmeasure.org/ucum.html#section-Base-Units).
 
@@ -280,8 +280,7 @@ owf_time_t owf_time_now_windows() {
 ```
 #------------------------------------------------------------------------------
 # owf:  file(1) magic for the Open Waveform Format
-# URL:  https://github.com/medicalinformaticscorp/open-waveform-format
-# From: Morgan Jones <morgan@medicalinformaticscorp.com>
+# URL:  https://github.com/numinit/open-waveform-format
 
 0	string	OWF1	Open Waveform Format version 1,
 >4	ubelong	x	%d bytes
